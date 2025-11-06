@@ -1,11 +1,21 @@
-pipeline { 
-    agent any 
-    stages { 
-        stage('Build') { 
-            steps { 
-git branch: 'development', url: 'https://github.com/Malli120812/Gitdemo.git' 
-                sh 'mvn clean package' 
-            } 
-   } 
-  } 
-} 
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven 3.8.6' // Make sure this matches the Maven name in Jenkins Global Tool Config
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'development', url: 'https://github.com/Malli120812/Gitdemo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+    }
+}
